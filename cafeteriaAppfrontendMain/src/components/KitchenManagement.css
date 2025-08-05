@@ -1,0 +1,735 @@
+/* Add this rule to ensure body/html don't scroll horizontally */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  /* Kitchen Management Styles - Enhanced Mobile Responsiveness */
+  
+  .km-container {
+    padding: 20px;
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Prevent horizontal scroll on container */
+    position: relative;
+  }
+  
+  .km-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .km-header h2 {
+    color: #1a1a1a;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .km-register-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    max-width: fit-content;
+  }
+  
+  .km-register-btn:hover {
+    background: #0056b3;
+  }
+  
+  .km-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .km-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .km-tab {
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .km-tab:hover {
+    color: #475569;
+    background: #f8fafc;
+  }
+  
+  .km-tab.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+    background: #f0f9ff;
+  }
+  
+  /* Updated Search Container to match Staff Management */
+  .km-search-container {
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .km-search-wrapper {
+    position: relative;
+    max-width: 400px;
+  }
+  
+  .km-search-input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  
+  .km-search-input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  }
+  
+  .km-search-input::placeholder {
+    color: #9ca3af;
+  }
+  
+  .km-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .km-error-message {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    word-wrap: break-word;
+  }
+  
+  .km-results-info {
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  
+  .km-results-info p {
+    color: #6c757d;
+    font-size: 14px;
+    margin: 0;
+    font-weight: 500;
+    word-wrap: break-word;
+  }
+  
+  .km-table-container {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow-x: auto;
+    overflow-y: visible;
+    margin-bottom: 24px;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  .km-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Ensures table maintains minimum width for horizontal scroll */
+    max-width: none;
+  }
+  
+  .km-table th {
+    background: #f8fafc;
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  
+  .km-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  
+  .km-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  .km-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .km-id {
+    color: #64748b;
+    font-family: monospace;
+  }
+  
+  .km-name {
+    font-weight: 500;
+    color: #1a1a1a;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .km-balance {
+    font-weight: 500;
+    color: #059669;
+  }
+  
+  .km-status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  
+  .km-status-badge.active {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .km-status-badge.blocked {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+  
+  .km-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  
+  .km-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .km-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  
+  .km-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  
+  .km-toggle-switch input:checked + .km-toggle-slider {
+    background-color: #007bff;
+  }
+  
+  .km-toggle-switch input:checked + .km-toggle-slider:before {
+    transform: translateX(24px);
+  }
+  
+  .km-loading,
+  .km-no-data {
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+    padding: 32px 16px;
+    white-space: normal;
+  }
+  
+  .km-pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .km-pagination-info {
+    color: #64748b;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  
+  .km-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .km-pagination-btn {
+    background: white;
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #374151;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .km-pagination-btn:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+  
+  .km-pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .km-pagination-numbers {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  
+  .km-pagination-number {
+    background: white;
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #374151;
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 40px;
+    text-align: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  
+  .km-pagination-number:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+  
+  .km-pagination-number.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+  
+  .km-pagination-number.ellipsis {
+    cursor: default;
+    border: none;
+    background: none;
+  }
+  
+  .km-pagination-number.ellipsis:hover {
+    background: none;
+    border: none;
+  }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .km-container {
+      padding: 16px;
+      overflow-x: hidden; /* Prevent horizontal scroll */
+      max-width: 100vw;
+      width: 100vw;
+    }
+  
+    .km-header {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      margin: 0 auto;
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+  
+    .km-header h2 {
+      font-size: 18px;
+      text-align: center;
+      min-width: auto;
+      flex: 0 0 auto;
+      margin: 0;
+    }
+  
+    .km-register-btn {
+      width: auto;
+      max-width: 180px;
+      min-width: 140px;
+      padding: 12px 14px;
+      font-size: 13px;
+      flex: 0 0 auto;
+    }
+  
+    .km-table-container {
+      max-width: calc(100vw - 32px);
+    }
+  
+    .km-search-wrapper {
+      max-width: 90%;
+      width: 90%;
+      margin: 0 auto;
+    }
+  
+    .km-search-input {
+      padding: 14px 16px 14px 44px;
+      font-size: 16px;
+      min-height: 52px;
+      width: 100%;
+      max-width: 100%;
+    }
+  
+    .km-search-icon {
+      left: 14px;
+      width: 20px;
+      height: 20px;
+    }
+  
+    .km-pagination-container {
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+  
+    .km-pagination-info {
+      order: 2;
+    }
+  
+    .km-pagination-controls {
+      order: 1;
+      justify-content: center;
+    }
+  
+    .km-pagination-numbers {
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .km-container {
+      padding: 12px;
+      overflow-x: hidden;
+      max-width: 100vw;
+      width: 100vw;
+    }
+  
+    .km-header {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+  
+    .km-header h2 {
+      font-size: 16px;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+  
+    .km-register-btn {
+      padding: 10px 12px;
+      font-size: 12px;
+      max-width: 160px;
+      min-width: 120px;
+      flex: 0 0 auto;
+    }
+  
+    .km-table-container {
+      max-width: calc(100vw - 24px);
+    }
+  
+    .km-tab {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+  
+    .km-search-wrapper {
+      max-width: 85%;
+      width: 85%;
+      margin: 0 auto;
+    }
+  
+    .km-search-input {
+      padding: 12px 14px 12px 40px;
+      font-size: 16px;
+      min-height: 48px;
+      width: 100%;
+      max-width: 100%;
+    }
+  
+    .km-search-icon {
+      left: 12px;
+      width: 18px;
+      height: 18px;
+    }
+  
+    .km-table th,
+    .km-table td {
+      padding: 12px 8px;
+      font-size: 13px;
+    }
+  
+    .km-results-info p {
+      font-size: 13px;
+    }
+  
+    .km-pagination-btn,
+    .km-pagination-number {
+      padding: 6px 10px;
+      font-size: 13px;
+      min-width: 36px;
+    }
+  
+    .km-pagination-info {
+      font-size: 13px;
+    }
+  
+    /* Stack pagination controls vertically on very small screens */
+    .km-pagination-controls {
+      flex-direction: column;
+      gap: 12px;
+    }
+  
+    .km-pagination-numbers {
+      order: 0;
+    }
+  
+    .km-pagination-btn {
+      order: 1;
+    }
+  }
+  
+  @media (max-width: 360px) {
+    .km-container {
+      padding: 8px;
+      overflow-x: hidden;
+      max-width: 100vw;
+      width: 100vw;
+    }
+  
+    .km-header {
+      gap: 12px;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  
+    .km-header h2 {
+      font-size: 14px;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+  
+    .km-register-btn {
+      font-size: 11px;
+      padding: 10px 10px;
+      max-width: 140px;
+      min-width: 100px;
+      flex: 0 0 auto;
+    }
+  
+    .km-table-container {
+      max-width: calc(100vw - 16px);
+    }
+  
+    .km-tab {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+  
+    .km-search-wrapper {
+      width: 80%;
+      max-width: 80%;
+      margin: 0 auto;
+    }
+  
+    .km-search-input {
+      width: 100%;
+      max-width: 100%;
+    }
+  
+    /* Reduce pagination numbers on very small screens */
+    .km-pagination-numbers {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+  
+    .km-pagination-numbers::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Add these styles to fix the logo overlap issue */
+
+/* Base logo styles - apply to both desktop and mobile versions */
+.admin-evercare-logo,
+.admin-evercare-logo-mobile {
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  object-fit: contain; /* Prevents image distortion */
+}
+
+/* Mobile-specific logo fixes */
+.admin-evercare-logo-mobile {
+  max-width: calc(100vw - 40px); /* Ensures logo doesn't exceed viewport minus padding */
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* Centers the logo */
+}
+
+/* If the logo is in a container, ensure the container is also constrained */
+.logo-container {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  text-align: center; /* Centers the logo */
+}
+
+/* For headers containing the logo */
+.km-header .admin-evercare-logo-mobile {
+  max-width: 150px; /* Adjust this value based on your design needs */
+  flex-shrink: 1; /* Allows logo to shrink if needed */
+}
+
+/* Alternative approach if logo is in a flex container */
+.header-logo-wrapper {
+  flex: 0 1 auto; /* Don't grow, can shrink, auto basis */
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Media queries for different screen sizes */
+@media (max-width: 768px) {
+  .admin-evercare-logo-mobile {
+    max-width: calc(100vw - 32px); /* Account for container padding */
+    max-height: 40px; /* Limit height to prevent vertical overflow */
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-evercare-logo-mobile {
+    max-width: calc(100vw - 24px);
+    max-height: 35px;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-evercare-logo-mobile {
+    max-width: calc(100vw - 16px);
+    max-height: 30px;
+  }
+}
+
+/* If you're using the logo in the km-header, update the header styles */
+@media (max-width: 768px) {
+  .km-header {
+    padding: 12px 16px; /* Add horizontal padding to prevent edge touching */
+  }
+}
+
+@media (max-width: 480px) {
+  .km-header {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .km-header {
+    padding: 8px 8px;
+  }
+}

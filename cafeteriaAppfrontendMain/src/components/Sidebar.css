@@ -1,0 +1,101 @@
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+  pointer-events: none; /* Add this to prevent clicks when hidden */
+}
+
+.sidebar-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; /* Enable pointer events when visible */
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -270px; /* Match width to ensure it's fully off-screen */
+  width: 270px;
+  height: 100%;
+  background: white;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1001;
+}
+
+.sidebar-overlay.visible .sidebar {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.close-sidebar-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #042e65;
+}
+
+.sidebar-content {
+  flex: 1;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 0;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  color: #042e65;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-icon {
+  color: #042e65;
+}
+
+.sidebar-footer {
+  margin-top: 20px;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ff3b30;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.logout-icon {
+  color: white;
+}

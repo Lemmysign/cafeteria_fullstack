@@ -1,0 +1,18 @@
+{
+  "properties": [
+    {
+      "description": "Description for frontend.url.",
+      "name": "frontend.url",
+      "type": "java.lang.String"
+    },
+    {
+      "description": "Description for spring.session.store-type.",
+      "name": "spring.session.store-type",
+      "type": "java.lang.String"
+    },
+    {
+      "description": "Description for VITE_API_BASE_URL.",
+      "name": "VITE_API_BASE_URL",
+      "type": "java.lang.String"
+    }
+  ] }

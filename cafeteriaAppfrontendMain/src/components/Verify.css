@@ -1,0 +1,21 @@
+.verification-container {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 18px;
+  }
+  
+  .verification-container h2 {
+    color: #007bff;
+  }
+  
+  .verification-container p {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  .text-2xl{
+    text-align: center;
+    margin-top: 80px;
+  }
+  .text-gray-700{
+    text-align: center;
+  }

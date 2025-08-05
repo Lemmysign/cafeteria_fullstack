@@ -1,0 +1,241 @@
+/* PaymentCheckout.css - Modern & Professional Styling */
+
+/* Base Layout & Animation */
+.payment-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.payment-modal {
+  background-color: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Header Styling */
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.payment-header h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: #252525;
+  letter-spacing: -0.01em;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #757575;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  background-color: #f5f5f5;
+  color: #252525;
+  transform: scale(1.05);
+}
+
+/* Content Area */
+.payment-content {
+  padding: 24px;
+}
+
+/* Order Summary Section */
+.order-summary {
+  margin-bottom: 28px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.order-summary h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #303030;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.checkout-item:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+
+.item-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-quantity {
+  font-weight: 650;
+  color: #505050;
+  min-width: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-name {
+  color: #303030;
+  font-weight: 550;
+}
+
+.item-price {
+  font-weight: 650;
+  color: #303030;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  font-weight: 700;
+  font-size: 1.18rem;
+  border-top: 2px solid #e0e0e0;
+}
+
+.total-amount {
+  color: #006d77;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Error Message */
+.payment-error {
+  background-color: #fff2f2;
+  color: #d32f2f;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 4px solid #ff5252;
+}
+
+/* Action Buttons */
+.payment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.cancel-button, .pay-button {
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 1.2rem;
+}
+
+.cancel-button {
+  background-color: #f5f5f5;
+  color: #404040;
+  border: 1px solid #e0e0e0;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background-color: #e8e8e8;
+  transform: translateY(-1px);
+}
+
+.pay-button {
+  background-color: #006d77;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 109, 119, 0.2);
+}
+
+.pay-button:hover:not(:disabled) {
+  background-color: #00565e;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 109, 119, 0.2);
+}
+
+.pay-button:active:not(:disabled), 
+.cancel-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pay-button:disabled, 
+.cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .payment-modal {
+    width: 95%;
+    max-height: 95vh;
+    border-radius: 14px;
+  }
+  
+  .payment-header {
+    padding: 16px 20px;
+  }
+  
+  .payment-content {
+    padding: 20px;
+  }
+  
+  .payment-actions {
+    flex-direction: column-reverse;
+    margin-top: 24px;
+  }
+  
+  .cancel-button, .pay-button {
+    width: 100%;
+    padding: 16px;
+  }
+}

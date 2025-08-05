@@ -1,0 +1,62 @@
+version: '3.9'
+services:
+  backend:
+    image: cafeteriadocker/cafeteriabackendmain:production
+    container_name: cafeteria_backend
+    ports:
+      - "7098:7098"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - PAYSTACK_SECRET_KEY=${PAYSTACK_SECRET_KEY}
+      - PAYSTACK_PUBLIC_KEY=${PAYSTACK_PUBLIC_KEY}
+      - MAIL_HOST=${MAIL_HOST:smtp.office365.com}
+      - MAIL_PORT=${MAIL_PORT:587}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - SERVER_SERVLET_SESSION_COOKIE_HTTP_ONLY=${SERVER_SERVLET_SESSION_COOKIE_HTTP_ONLY}
+      - SERVER_SERVLET_SESSION_COOKIE_SECURE=${SERVER_SERVLET_SESSION_COOKIE_SECURE}
+      - SERVER_SERVLET_SESSION_COOKIE_SAME_SITE=${SERVER_SERVLET_SESSION_COOKIE_SAME_SITE}
+      - SERVER_SERVLET_SESSION_COOKIE_DOMAIN=${SERVER_SERVLET_SESSION_COOKIE_DOMAIN:}
+      - DDL_AUTO=${DDL_AUTO:none}
+      - FLYWAY_ENABLED=${FLYWAY_ENABLED:true}
+    depends_on:
+      - postgres
+  frontend:
+    image: cafeteriadocker/cafeteriafrontend:production
+    container_name: cafeteria_frontend
+    ports:
+      - "3000:3000"
+    build:
+      args:
+        # provide env variables to be used when building our frontend
+        - VITE_APP_BACKEND_URL=${VITE_APP_BACKEND_URL}
+    depends_on:
+      - backend
+  postgres:
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - evercare_cafeteria_db:/var/lib/postgresql/data
+      - ./custom-postgresql.conf:/etc/postgresql/postgresql.conf
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+  adminer:
+    image: adminer
+    container_name: cafeteria_adminer
+    restart: always
+    ports:
+      - "9080:8080"
+    depends_on:
+      - postgres
+volumes:
+  evercare_cafeteria_db:

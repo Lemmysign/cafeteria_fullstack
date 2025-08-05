@@ -1,0 +1,247 @@
+/* FoodTransactionTable.css */
+.transaction-history-container {
+    width: 100%;
+    margin: 20px 0;
+  }
+  
+  .history-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  /* Desktop Table Styles */
+  .desktop-transaction-table {
+    width: 100%;
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .desktop-transaction-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .desktop-transaction-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    color: #4b5563;
+    background-color: #f3f4f6;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .desktop-transaction-table th:first-child {
+    border-top-left-radius: 10px;
+  }
+  
+  .desktop-transaction-table th:last-child {
+    border-top-right-radius: 10px;
+  }
+  
+  .desktop-transaction-table td {
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #1f2937;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .desktop-transaction-table tr:hover {
+    background-color: #f9fafb;
+  }
+  
+  .desktop-transaction-table tr:last-child td {
+    border-bottom: none;
+  }
+  
+  /* Date and Time styling */
+  .date-container {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .date {
+    font-weight: 500;
+  }
+  
+  .time {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  
+  /* Payment type styling */
+  .payment-type {
+    display: flex;
+    align-items: center;
+  }
+  
+  .payment-icon, .transfer-icon {
+    margin-right: 5px;
+  }
+  
+  .transfer-icon {
+    font-size: 16px;
+    display: inline-block;
+  }
+  
+  /* Status badge styling */
+  .status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .status-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  
+  .status-failed {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+  
+  .status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+  
+  /* View details button */
+  .view-details-button {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #1d4ed8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .view-details-button:hover {
+    background-color: #1e40af;
+  }
+  
+  .view-icon {
+    margin-right: 5px;
+  }
+  
+  /* Mobile Styles */
+  .mobile-transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .transaction-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+  
+  .transaction-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+  }
+  
+  .transaction-summary {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .transaction-food {
+    font-weight: 500;
+    font-size: 14px;
+  }
+  
+  .transaction-id {
+    color: #6b7280;
+  }
+  
+  .transaction-date {
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  
+  .transaction-indicators {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .expand-icon {
+    color: #6b7280;
+  }
+  
+  .transaction-details {
+    padding: 15px;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+  }
+  
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .detail-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+  
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+  }
+  
+  .view-details-button.mobile {
+    width: 100%;
+    justify-content: center;
+    padding: 10px;
+    margin-top: 5px;
+  }
+  
+  .no-transactions {
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    color: #6b7280;
+  }
+  
+  .loading-spinner {
+    text-align: center;
+    padding: 20px;
+    color: #6b7280;
+  }

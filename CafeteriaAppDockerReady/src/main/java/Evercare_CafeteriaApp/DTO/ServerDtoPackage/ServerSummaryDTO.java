@@ -1,0 +1,39 @@
+package Evercare_CafeteriaApp.DTO.ServerDtoPackage;
+
+public class ServerSummaryDTO {
+    private Long id;
+    private String name;
+    private boolean blocked;
+
+    public ServerSummaryDTO() {}
+
+    public ServerSummaryDTO(Long id, String name, boolean blocked) {
+        this.id = id;
+        this.name = name;
+        this.blocked = blocked;
+    }
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isBlocked() {
+        return this.blocked;
+    }
+
+    public void setBlocked(boolean blocked) {
+        this.blocked = blocked;
+    }
+}

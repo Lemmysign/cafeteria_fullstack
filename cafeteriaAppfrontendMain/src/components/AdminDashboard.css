@@ -1,0 +1,721 @@
+/* Clean Admin Dashboard Styles - Renamed Classes to Avoid Conflicts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8fafc;
+    color: #334155;
+  }
+  
+  .admin-dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f8fafc;
+  }
+  
+  /* Sidebar Styles */
+  .admin-sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+
+  /* Sidebar Logo Section - Desktop Only */
+  .admin-sidebar-logo-section {
+    padding: 2rem 1.5rem 1rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .admin-evercare-logo-sidebar img {
+    height: 50px;
+    width: auto;
+  }
+  
+  .admin-sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .admin-sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .admin-sidebar-logo span {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #1e293b;
+  }
+  
+  .admin-close-sidebar-button {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+  }
+  
+  .admin-close-sidebar-button:hover {
+    background: #f1f5f9;
+    color: #334155;
+  }
+  
+  .admin-sidebar-content {
+    flex: 1;
+    padding: 1rem 0;
+  }
+  
+  .admin-sidebar-menu {
+    list-style: none;
+  }
+  
+  .admin-sidebar-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #64748b;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+  }
+  
+  .admin-sidebar-menu-item span {
+    font-size: 1.1rem; /* You can adjust to 1.2rem, 18px, etc. */
+    font-weight: 600; /* Optional: bolder text */
+  }
+  
+
+
+  .admin-sidebar-menu-item:hover {
+    background: #f8fafc;
+    color: #334155;
+    border-left-color: #e2e8f0;
+  }
+  
+  .admin-sidebar-menu-item.active {
+    background: #f0f9ff;
+    color: #0369a1;
+    border-left-color: #0369a1;
+  }
+  
+  .admin-sidebar-icon {
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+  
+  .admin-sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+  }
+  
+  .admin-logout-button {
+    background: #ef4444;
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+  
+  .admin-logout-button:hover {
+    background: #dc2626;
+  }
+  
+  .admin-logout-icon {
+    margin-right: 0.5rem;
+  }
+  
+  /* Main Content */
+  .admin-main-content {
+    flex: 1;
+    margin-left: 260px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Main Header */
+  .admin-main-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 80px;
+  }
+  
+  .admin-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+  }
+  
+  .admin-header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  .admin-page-title h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  /* Mobile Logo */
+  .admin-evercare-logo-mobile img {
+    height: 40px;
+    width: auto;
+  }
+
+  /* Welcome Section - Full Width */
+  .admin-welcome-section {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .admin-welcome-section span {
+    font-size: 0.95rem;
+    color: #64748b;
+    font-weight: 500;
+    background: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+  
+  .admin-menu-button {
+    background: #0369a1;
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: none;
+  }
+  
+  .admin-menu-button:hover {
+    background: #0284c7;
+  }
+  
+  /* Content Area */
+  .admin-content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+  }
+  
+  /* Dashboard Main Content */
+  .admin-dashboard-main-content {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .admin-dashboard-cards-container {
+    margin-bottom: 2rem;
+  }
+  
+  .admin-welcome-message {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 3rem;
+    text-align: center;
+  }
+  
+  .admin-welcome-message h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+  }
+  
+  .admin-welcome-message p {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0;
+  }
+  
+  /* Dashboard Cards */
+  .admin-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .admin-dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+  }
+  
+  .admin-dashboard-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .admin-card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  
+  .admin-dashboard-card:nth-child(1) .admin-card-icon {
+    background: #3b82f6;
+  }
+  
+  .admin-dashboard-card:nth-child(2) .admin-card-icon {
+    background: #10b981;
+  }
+  
+  .admin-dashboard-card:nth-child(3) .admin-card-icon {
+    background: #f59e0b;
+  }
+  
+  .admin-card-content h3 {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .admin-card-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.2;
+  }
+  
+  /* View Container */
+  .admin-view-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 3rem;
+    text-align: center;
+  }
+  
+  .admin-view-container h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+  }
+  
+  .admin-view-container p {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0;
+  }
+  
+  /* Loading Styles */
+  .admin-loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+  }
+  
+  .admin-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e2e8f0;
+    border-top: 3px solid #0369a1;
+    border-radius: 50%;
+    animation: admin-spin 1s linear infinite;
+    margin-bottom: 1rem;
+  }
+  
+  @keyframes admin-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .admin-loading-container p {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0;
+  }
+  
+  /* Loading container for small areas */
+  .admin-loading-container-small {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+  
+  .admin-loading-spinner-small {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #e2e8f0;
+    border-top: 2px solid #0369a1;
+    border-radius: 50%;
+    animation: admin-spin 1s linear infinite;
+    margin-bottom: 0.5rem;
+  }
+  
+  .admin-loading-container-small p {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin: 0;
+  }
+
+  /* Login/Auth Specific Styles */
+  .admin-auth-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    padding: 2rem;
+  }
+
+  .admin-brand-logo-section {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .admin-brand-logo-image {
+    height: 80px;
+    width: auto;
+  }
+
+  .admin-auth-form-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .admin-auth-header-section {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .admin-auth-header-section h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+  }
+
+  .admin-auth-header-section p {
+    color: #64748b;
+    font-size: 0.875rem;
+  }
+
+  .admin-input-field-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .admin-input-field-group label {
+    display: block;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .admin-input-field-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .admin-input-field-group input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  .admin-password-field-wrapper {
+    position: relative;
+  }
+
+  .admin-password-visibility-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem;
+  }
+
+  .admin-password-recovery-link {
+    text-align: right;
+    margin-bottom: 1.5rem;
+  }
+
+  .admin-clickable-text-link {
+    color: #3b82f6;
+    cursor: pointer;
+    font-size: 0.875rem;
+    text-decoration: underline;
+  }
+
+  .admin-clickable-text-link:hover {
+    color: #1d4ed8;
+  }
+
+  .admin-auth-error-display {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .admin-primary-auth-button {
+    width: 100%;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .admin-primary-auth-button:hover {
+    background: #2563eb;
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .admin-sidebar {
+      transform: translateX(-100%);
+    }
+    
+    .admin-sidebar.mobile-open {
+      transform: translateX(0);
+    }
+    
+    .admin-sidebar-overlay.visible {
+      display: block;
+      opacity: 1;
+    }
+    
+    .admin-main-content {
+      margin-left: 0;
+    }
+    
+    .admin-mobile-only {
+      display: flex !important;
+    }
+    
+    .admin-desktop-only {
+      display: none !important;
+    }
+    
+    .admin-menu-button {
+      display: flex;
+    }
+    
+    .admin-main-header {
+      padding: 1rem;
+      gap: 1rem;
+    }
+    
+    .admin-page-title h1 {
+      font-size: 1.5rem;
+    }
+    
+    .admin-evercare-logo-mobile img {
+      height: 35px;
+    }
+    
+    .admin-welcome-section {
+      padding: 1rem;
+    }
+    
+    .admin-welcome-section span {
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+    }
+    
+    .admin-content {
+      padding: 1rem;
+    }
+    
+    .admin-dashboard-cards {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    .admin-dashboard-card {
+      padding: 1.25rem;
+    }
+    
+    .admin-card-number {
+      font-size: 1.75rem;
+    }
+    
+    .admin-view-container {
+      padding: 2rem;
+    }
+    
+    .admin-welcome-message {
+      padding: 2rem;
+    }
+
+    .admin-auth-wrapper {
+      padding: 1rem;
+    }
+
+    .admin-auth-form-container {
+      padding: 1.5rem;
+    }
+
+    .admin-brand-logo-image {
+      height: 60px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .admin-sidebar {
+      width: 100%;
+    }
+    
+    .admin-main-header {
+      padding: 0.75rem;
+    }
+    
+    .admin-page-title h1 {
+      font-size: 1.25rem;
+    }
+    
+    .admin-evercare-logo-mobile img {
+      height: 30px;
+    }
+    
+    .admin-welcome-section span {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.8rem;
+    }
+    
+    .admin-dashboard-card {
+      padding: 1rem;
+    }
+    
+    .admin-card-icon {
+      width: 50px;
+      height: 50px;
+    }
+    
+    .admin-card-number {
+      font-size: 1.5rem;
+    }
+    
+    .admin-view-container {
+      padding: 1.5rem;
+    }
+    
+    .admin-welcome-message {
+      padding: 1.5rem;
+    }
+
+    .admin-brand-logo-image {
+      height: 50px;
+    }
+  }
+  
+  /* Additional responsive adjustments for better spacing */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .admin-main-header {
+      padding: 1.25rem 1.5rem;
+      gap: 1.5rem;
+    }
+    
+    .admin-page-title h1 {
+      font-size: 1.625rem;
+    }
+    
+    .admin-evercare-logo-sidebar img {
+      height: 45px;
+    }
+  }
+
+  /* Utility classes for responsive display */
+  .admin-desktop-only {
+    display: block;
+  }
+
+  .admin-mobile-only {
+    display: none;
+  }
+
+  

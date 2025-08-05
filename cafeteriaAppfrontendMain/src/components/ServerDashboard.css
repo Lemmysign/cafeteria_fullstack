@@ -1,0 +1,404 @@
+/* Stats Cards - Modern Redesign */
+.stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.stats-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(230, 230, 250, 0.5);
+  transition: all 0.3s ease;
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+}
+
+.stats-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stats-icon {
+  font-size: 2rem;
+  margin-right: 1.5rem;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e0e6ff 100%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+.stats-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-info h3 {
+  font-size: 1rem;
+  color: #64748b;
+  margin: 0 0 0.75rem 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stats-number {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+}
+
+.stats-number::after {
+  content: attr(data-label);
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-left: 0.5rem;
+  font-weight: 400;
+}
+
+.stats-trend {
+  display: flex;
+  align-items: center;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.stats-trend-up {
+  color: #10b981;
+  display: flex;
+  align-items: center;
+}
+
+.stats-trend-down {
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+}
+
+.stats-trend-icon {
+  margin-right: 0.25rem;
+}
+
+.stats-trend-text {
+  margin-left: 0.5rem;
+  color: #64748b;
+}
+
+/* Card specific themes */
+.stats-card.primary::before {
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+}
+
+.stats-card.primary .stats-icon {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  color: #6366f1;
+}
+
+.stats-card.success::before {
+  background: linear-gradient(to bottom, #10b981, #059669);
+}
+
+.stats-card.success .stats-icon {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #10b981;
+}
+
+.stats-card.warning::before {
+  background: linear-gradient(to bottom, #f59e0b, #d97706);
+}
+
+.stats-card.warning .stats-icon {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  color: #f59e0b;
+}
+
+.stats-card.info::before {
+  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+}
+
+.stats-card.info .stats-icon {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #3b82f6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .stats-container {
+    flex-direction: column;
+  }
+  
+  .stats-card {
+    padding: 1.5rem;
+  }
+  
+  .stats-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.75rem;
+  }
+  
+  .stats-number {
+    font-size: 2rem;
+  }
+}
+  
+  /* Pie Chart Styles */
+  .pie-chart-container {
+    background-color: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+  }
+  
+  .pie-chart-container h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    color: #333;
+  }
+  
+  .pie-chart-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+  }
+  
+  .pie-chart {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .pie-chart-legend {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  
+  .legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    margin-right: 0.75rem;
+  }
+  
+  .legend-label {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+  
+  .legend-percentage {
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .stats-container {
+      flex-direction: column;
+    }
+    
+    .pie-chart {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+    }
+    
+    .pie-chart-wrapper {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+/* Main container for the menu management section */
+.menu-management-container {
+  padding: 1rem;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-management-container h2 {
+  font-size: 1.75rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* Filter buttons container */
+.menu-filters {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.menu-filters button {
+  background-color: #f0f2f5;
+  color: #555;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-filters button:hover {
+  background-color: #e4e6eb;
+  border-color: #ccc;
+}
+
+/* Style for the active filter button */
+.menu-filters button.active-filter {
+  background-color: #007bff;
+  color: #fff;
+  border-color: #007bff;
+  font-weight: 600;
+}
+
+/* Container for the table to allow for horizontal scrolling on small screens */
+.table-container {
+  overflow-x: auto;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* Ensures table looks good on slightly larger mobile screens */
+}
+
+/* Table header styles */
+thead tr {
+  background-color: #f8f9fa;
+}
+
+th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+/* Table body row styles */
+tbody tr {
+  border-bottom: 1px solid #e9ecef;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f1f3f5;
+}
+
+td {
+  padding: 1rem 1.25rem;
+  vertical-align: middle;
+  color: #495057;
+  font-size: 1rem;
+}
+
+/* Availability toggle switch styles */
+.availability-toggle {
+  position: relative;
+  display: inline-block;
+  width: 60px; /* Fixed width for the switch */
+  height: 34px;
+  cursor: pointer;
+}
+
+.availability-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: all 0.3s ease;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.availability-toggle.available .slider {
+  background-color: #28a745;
+}
+
+.availability-toggle.available .slider:before {
+  transform: translateX(26px);
+}
+
+.availability-toggle.unavailable .slider {
+  background-color: #dc3545;
+}
