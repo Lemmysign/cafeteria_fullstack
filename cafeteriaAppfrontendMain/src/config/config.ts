@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://10.20.20.55:7098/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http:---------------';
 
 export const config = {
   apiUrl: API_BASE_URL,
